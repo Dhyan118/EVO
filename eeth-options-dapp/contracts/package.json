@@ -1,5 +1,5 @@
 {
-  "name": "eeth-options-contracts",
+  "name": "evo-contracts",
   "version": "1.0.0",
   "description": "Smart contracts for E.V.O - Ether.fi Vault Options",
   "scripts": {

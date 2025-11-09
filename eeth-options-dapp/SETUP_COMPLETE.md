@@ -1,6 +1,6 @@
-# 🎉 E.V.O Options Vault - Setup Complete!
+# 🎉 E.V.O. Options Vault - Setup Complete!
 
-Your E.V.O (Ether.fi Vault Options) application is now fully running on a local blockchain with the complete flow you requested.
+Your E.V.O. (Ether.fi Vault Options) application is now fully running on a local blockchain with the complete flow you requested.
 
 ## ✅ What's Running
 
@@ -117,7 +117,7 @@ Your E.V.O (Ether.fi Vault Options) application is now fully running on a local 
 
 ## 🎉 Success!
 
-Your E.V.O options vault is now fully operational with:
+Your E.V.O. options vault is now fully operational with:
 - ✅ Live blockchain integration
 - ✅ Complete staking/deposit flow
 - ✅ Instant premium payments
