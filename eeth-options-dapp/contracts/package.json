@@ -1,0 +1,17 @@
+{
+  "name": "eeth-options-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for E.V.O - Ether.fi Vault Options",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy-local.js --network localhost",
+    "node": "hardhat node"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0"
+  }
+}

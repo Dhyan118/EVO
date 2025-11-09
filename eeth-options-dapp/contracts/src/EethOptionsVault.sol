@@ -2,7 +2,8 @@
 pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+// THIS IS THE FIX: The path changed from 'security/' to 'utils/' in OpenZeppelin v5
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract EethOptionsVault is ReentrancyGuard, Ownable {
@@ -45,7 +46,7 @@ contract EethOptionsVault is ReentrancyGuard, Ownable {
         uint256 expiry
     );
     
-    constructor(address _eETH, address _USDT) {
+    constructor(address _eETH, address _USDT) Ownable(msg.sender) {
         eETH = IERC20(_eETH);
         USDT = IERC20(_USDT);
     }
