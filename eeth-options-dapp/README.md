@@ -1,4 +1,5 @@
-# eETH Options DeFi dApp
+# E.V.O
+  Ether.fi Vault Options
 
 > Rysk-style options vault for EtherFi's eETH with covered calls and cash-secured puts
 
