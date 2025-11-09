@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { ethers } from 'ethers';
 import Anthropic from '@anthropic-ai/sdk';
+import axios from 'axios';
 
 dotenv.config();
 
@@ -14,10 +15,15 @@ const TATUM_API_KEY = process.env.TATUM_API_KEY!;
 const CLAUDE_API_KEY = process.env.CLAUDE_API_KEY!;
 const CONTRACT_ADDRESS = process.env.CONTRACT_ADDRESS || '0x0000000000000000000000000000000000000000';
 
-const RPC_URL = `https://api.tatum.io/v3/blockchain/node/ethereum-sepolia/${TATUM_API_KEY}`;
+// Use local RPC for blockchain data
+const RPC_URL = process.env.RPC_URL || 'http://127.0.0.1:8545';
 const provider = new ethers.JsonRpcProvider(RPC_URL);
 
 const anthropic = new Anthropic({ apiKey: CLAUDE_API_KEY });
+
+// Live price cache
+let cachedPrice = 3546.32;
+let lastPriceUpdate = 0;
 
 const CONTRACT_ABI = [
   "function getQuoteCoveredCall(uint256 amountEeth, uint256 strikePrice, uint256 currentPrice, uint256 daysToExpiry) view returns (uint256)",
@@ -31,7 +37,47 @@ function calculateAPR(premiumUSDT: number, collateralValue: number, daysToExpiry
 }
 
 async function getCurrentPrice(): Promise<number> {
-  return 3377.75;
+  const now = Date.now();
+  
+  // Cache price for 30 seconds to avoid too many API calls
+  if (now - lastPriceUpdate < 30000 && cachedPrice) {
+    return cachedPrice;
+  }
+
+  try {
+    // Fetch live ETH price from Tatum API
+    const response = await axios.get('https://api.tatum.io/v3/tatum/rate/ETH/USD', {
+      headers: {
+        'x-api-key': TATUM_API_KEY
+      }
+    });
+
+    const price = parseFloat(response.data.value);
+    console.log(`📈 Live ETH Price: $${price.toFixed(2)}`);
+    
+    cachedPrice = price;
+    lastPriceUpdate = now;
+    
+    return price;
+  } catch (error) {
+    console.error('Error fetching ETH price from Tatum:', error);
+    
+    // Fallback to CoinGecko if Tatum fails
+    try {
+      const fallbackResponse = await axios.get('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd');
+      const fallbackPrice = fallbackResponse.data.ethereum.usd;
+      console.log(`📈 Fallback ETH Price: $${fallbackPrice.toFixed(2)}`);
+      
+      cachedPrice = fallbackPrice;
+      lastPriceUpdate = now;
+      
+      return fallbackPrice;
+    } catch (fallbackError) {
+      console.error('Fallback price fetch failed:', fallbackError);
+      // Return cached price or default
+      return cachedPrice || 3546.32;
+    }
+  }
 }
 
 app.post('/api/quote', async (req, res) => {

@@ -11,15 +11,15 @@ async function main() {
   console.log("From funder:", funder.address);
   console.log("Funder balance before:", ethers.formatEther(await funder.provider.getBalance(funder.address)), "ETH");
   
-  // Send 100 ETH to your account
+  // Send 400 ETH to your account
   const tx = await funder.sendTransaction({
     to: targetAccount,
-    value: ethers.parseEther("100") // 100 ETH
+    value: ethers.parseEther("400") // 400 ETH
   });
   
   await tx.wait();
   
-  console.log("✅ Sent 100 ETH to", targetAccount);
+  console.log("✅ Sent 400 ETH to", targetAccount);
   console.log("Transaction hash:", tx.hash);
   
   // Check the balance
